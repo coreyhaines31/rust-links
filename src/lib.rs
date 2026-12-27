@@ -4,6 +4,7 @@ pub mod app;
 pub mod form;
 pub mod report;
 pub mod server;
+pub mod settings;
 pub mod store;
 pub mod time;
 pub mod utm;
