@@ -103,9 +103,7 @@ pub fn valid_url(url: &str) -> bool {
         .or_else(|| url.strip_prefix("http://"));
     match rest {
         Some(rest) => {
-            !rest.is_empty()
-                && url.len() <= MAX_URL_LEN
-                && url.bytes().all(|b| b > b' ' && b < 127)
+            !rest.is_empty() && url.len() <= MAX_URL_LEN && url.bytes().all(|b| b > b' ' && b < 127)
         }
         None => false,
     }
@@ -309,7 +307,11 @@ mod tests {
     }
 
     fn slugs(dir: &Path) -> Vec<String> {
-        load_links(dir).unwrap().into_iter().map(|l| l.slug).collect()
+        load_links(dir)
+            .unwrap()
+            .into_iter()
+            .map(|l| l.slug)
+            .collect()
     }
 
     #[test]
@@ -352,7 +354,10 @@ mod tests {
         assert_eq!(find_link(d.path(), "launch").unwrap(), Some(made));
         assert_eq!(find_link(d.path(), "other").unwrap(), None);
         let err = |slug, url| add_link(d.path(), new_link(slug, url), "t").unwrap_err();
-        assert!(matches!(err("launch", "https://example.org/"), Error::SlugTaken));
+        assert!(matches!(
+            err("launch", "https://example.org/"),
+            Error::SlugTaken
+        ));
         assert!(matches!(err("x y", "https://example.org/"), Error::BadSlug));
         assert!(matches!(err("xy", "example.org"), Error::BadUrl));
         assert_eq!(load_links(d.path()).unwrap().len(), 1);
@@ -415,10 +420,18 @@ mod tests {
     fn editing_a_link_changes_only_its_destination_and_keeps_the_others_in_order() {
         let d = TestDir::new();
         add_link(d.path(), new_link("a", "https://a.example/"), "t1").unwrap();
-        add_link(d.path(), new_link("b", "https://b.example/?utm_campaign=old"), "t2").unwrap();
+        add_link(
+            d.path(),
+            new_link("b", "https://b.example/?utm_campaign=old"),
+            "t2",
+        )
+        .unwrap();
         add_link(d.path(), new_link("c", "https://c.example/"), "t3").unwrap();
         let edited = update_link(d.path(), "b", "https://b.example/?utm_campaign=new").unwrap();
-        assert_eq!(edited, link("b", "https://b.example/?utm_campaign=new", "t2"));
+        assert_eq!(
+            edited,
+            link("b", "https://b.example/?utm_campaign=new", "t2")
+        );
         assert_eq!(
             load_links(d.path()).unwrap(),
             vec![
@@ -444,7 +457,12 @@ mod tests {
     #[test]
     fn a_click_after_an_edit_carries_the_new_destinations_utm_parameters() {
         let d = TestDir::new();
-        let old = add_link(d.path(), new_link("go", "https://x.example/?utm_campaign=spring"), "t0").unwrap();
+        let old = add_link(
+            d.path(),
+            new_link("go", "https://x.example/?utm_campaign=spring"),
+            "t0",
+        )
+        .unwrap();
         record_click(d.path(), &old, "", "t1").unwrap();
         let new = update_link(d.path(), "go", "https://x.example/?utm_campaign=summer").unwrap();
         record_click(d.path(), &new, "", "t2").unwrap();

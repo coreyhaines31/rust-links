@@ -62,6 +62,9 @@ mod tests {
     #[test]
     fn a_url_without_a_query_has_no_utm_parameters() {
         assert_eq!(utm_of("https://example.com/a"), Utm::default());
-        assert_eq!(utm_of("https://example.com/a#x?utm_campaign=y"), Utm::default());
+        assert_eq!(
+            utm_of("https://example.com/a#x?utm_campaign=y"),
+            Utm::default()
+        );
     }
 }
