@@ -30,7 +30,7 @@ fn decode(s: &str) -> String {
             b'+' => out.push(b' '),
             b'%' => match (bytes.get(i + 1).and_then(hex), bytes.get(i + 2).and_then(hex)) {
                 (Some(hi), Some(lo)) => {
-                    out.push(hi << 4 | lo);
+                    out.push((hi << 4) | lo);
                     i += 2;
                 }
                 _ => out.push(b'%'),
