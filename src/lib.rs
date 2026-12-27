@@ -1,5 +1,6 @@
 //! rust-links: a short-link and UTM redirector that keeps its data in local files.
 
+pub mod app;
 pub mod form;
 pub mod report;
 pub mod store;
