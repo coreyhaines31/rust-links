@@ -1,0 +1,14 @@
+[package]
+name = "rust-links"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "A short-link and UTM redirector that keeps its data in local files"
+license = "MIT"
+repository = "https://github.com/coreyhaines31/rust-links"
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+signal-hook = { version = "0.3", default-features = false }
